@@ -1,0 +1,152 @@
+================================================================================
+GRAMMAIRE FORMELLE DU LANGAGE - PROJET 4 : FONCTIONS ET PROCEDURES
+================================================================================
+
+1. DEFINITION FORMELLE : G = (N, T, P, S)
+--------------------------------------------------------------------------------
+- Axiome (symbole de depart) :
+    S = programme
+
+- Ensemble des non-terminaux (N) :
+    N = {
+      programme, sous_programmes_opt, sous_programme,
+      declaration_fonction, declaration_procedure,
+      params_opt, liste_params, parametre,
+      bloc_variables_opt, declarations, declaration, ident_liste, type_base,
+      bloc_principal, instructions_opt, instruction,
+      affectation, appel_procedure, appel_fonction, args_opt, liste_args,
+      lecture, ecriture, retour, expr, terme, facteur
+    }
+
+- Ensemble des terminaux / tokens (T) :
+    T = {
+      ALGORITHME, VARIABLES, DEBUT, FIN,
+      FONCTION, FINFONCTION, PROCEDURE, FINPROCEDURE, RETOURNER,
+      LIRE, ECRIRE, ENTIER_KW, REEL_KW,
+      AFFECTATION ('<-'), PAREN_OUVRANTE ('('), PAREN_FERMANTE (')'),
+      VIRGULE (','), DEUX_POINTS (':'), POINT_VIRGULE (';'),
+      PLUS ('+'), MOINS ('-'), MULT ('*'), DIV ('/'),
+      ENTIER, REEL, IDENTIFIANT, CHAINE_LIT
+    }
+
+2. PRIORITES ET ASSOCIATIVITES DES OPERATEURS
+--------------------------------------------------------------------------------
+  Du moins prioritaire au plus prioritaire :
+    1. %left  PLUS MOINS      ('+', '-' binaires, associatifs a gauche)
+    2. %left  MULT DIV        ('*', '/', associatifs a gauche)
+    3. %right UMOINS          ('-' unaire, prioritaire sur *, /, +, -)
+
+  Verification Bison (bison -v src/parser.y) :
+    - Conflits shift/reduce  : 0
+    - Conflits reduce/reduce : 0
+
+3. PRODUCTIONS (P) AU FORMAT BNF
+--------------------------------------------------------------------------------
+<programme> ::=
+    ALGORITHME IDENTIFIANT <sous_programmes_opt> <bloc_variables_opt> <bloc_principal>
+
+<sous_programmes_opt> ::=
+    /* epsilon (vide) */
+  | <sous_programmes_opt> <sous_programme>
+
+<sous_programme> ::=
+    <declaration_fonction>
+  | <declaration_procedure>
+
+<declaration_fonction> ::=
+    FONCTION IDENTIFIANT PAREN_OUVRANTE <params_opt> PAREN_FERMANTE DEUX_POINTS <type_base>
+    <bloc_variables_opt> DEBUT <instructions_opt> FINFONCTION
+
+<declaration_procedure> ::=
+    PROCEDURE IDENTIFIANT PAREN_OUVRANTE <params_opt> PAREN_FERMANTE
+    <bloc_variables_opt> DEBUT <instructions_opt> FINPROCEDURE
+
+<params_opt> ::=
+    /* epsilon (vide) */
+  | <liste_params>
+
+<liste_params> ::=
+    <parametre>
+  | <liste_params> VIRGULE <parametre>
+
+<parametre> ::=
+    IDENTIFIANT DEUX_POINTS <type_base>
+  | IDENTIFIANT                              /* regle de diagnostic : parametre sans type rejete */
+
+<bloc_variables_opt> ::=
+    /* epsilon (vide) */
+  | VARIABLES <declarations>
+
+<declarations> ::=
+    <declaration>
+  | <declarations> <declaration>
+
+<declaration> ::=
+    <ident_liste> DEUX_POINTS <type_base> POINT_VIRGULE
+
+<ident_liste> ::=
+    IDENTIFIANT
+  | <ident_liste> VIRGULE IDENTIFIANT
+
+<type_base> ::=
+    ENTIER_KW
+  | REEL_KW
+
+<bloc_principal> ::=
+    DEBUT <instructions_opt> FIN
+
+<instructions_opt> ::=
+    /* epsilon (vide) */
+  | <instructions_opt> <instruction>
+
+<instruction> ::=
+    <affectation> POINT_VIRGULE
+  | <appel_procedure> POINT_VIRGULE
+  | <lecture> POINT_VIRGULE
+  | <ecriture> POINT_VIRGULE
+  | <retour> POINT_VIRGULE
+
+<affectation> ::=
+    IDENTIFIANT AFFECTATION <expr>
+
+<appel_procedure> ::=
+    IDENTIFIANT PAREN_OUVRANTE <args_opt> PAREN_FERMANTE
+
+<appel_fonction> ::=
+    IDENTIFIANT PAREN_OUVRANTE <args_opt> PAREN_FERMANTE
+
+<args_opt> ::=
+    /* epsilon (vide) */
+  | <liste_args>
+
+<liste_args> ::=
+    <expr>
+  | <liste_args> VIRGULE <expr>
+
+<lecture> ::=
+    LIRE PAREN_OUVRANTE IDENTIFIANT PAREN_FERMANTE
+
+<ecriture> ::=
+    ECRIRE PAREN_OUVRANTE <expr> PAREN_FERMANTE
+  | ECRIRE PAREN_OUVRANTE CHAINE_LIT PAREN_FERMANTE
+
+<retour> ::=
+    RETOURNER <expr>
+
+<expr> ::=
+    <expr> PLUS <expr>
+  | <expr> MOINS <expr>
+  | <expr> MULT <expr>
+  | <expr> DIV <expr>
+  | MOINS <expr>            /* %prec UMOINS */
+  | PAREN_OUVRANTE <expr> PAREN_FERMANTE
+  | <terme>
+
+<terme> ::=
+    <facteur>
+
+<facteur> ::=
+    ENTIER
+  | REEL
+  | <appel_fonction>
+  | IDENTIFIANT

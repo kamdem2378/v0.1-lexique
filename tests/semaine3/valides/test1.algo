@@ -1,0 +1,29 @@
+Algorithme DemoCompilateur
+
+/* Fonction calculant la somme de deux entiers */
+Fonction somme(a : Entier, b : Entier) : Entier
+Variables
+    res : Entier;
+Debut
+    res <- a + b;
+    Retourner res;
+FinFonction
+
+// Procedure d'affichage
+Procedure afficher_bilan(val : Reel)
+Debut
+    Ecrire("Resultat :");
+    Ecrire(val);
+FinProcedure
+
+Variables
+    x, y, total : Entier;
+    moyenne : Reel;
+
+Debut
+    Lire(x);
+    y <- 10;
+    total <- somme(x, y);
+    moyenne <- total / 2;
+    afficher_bilan(moyenne);
+Fin

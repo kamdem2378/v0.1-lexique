@@ -1,0 +1,9 @@
+Algorithme TestLexicalCommentaireNonFerme
+
+/* Commentaire multi-lignes ouvert mais jamais ferme
+Variables
+    x : Entier;
+
+Debut
+    x <- 1;
+Fin

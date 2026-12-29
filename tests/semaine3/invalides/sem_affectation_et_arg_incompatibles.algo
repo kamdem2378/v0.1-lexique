@@ -1,0 +1,17 @@
+Algorithme TestSemantiqueTypesEtDoublon
+
+Fonction double_entier(n : Entier) : Entier
+Debut
+    Retourner n * 2;
+FinFonction
+
+Variables
+    x : Entier;
+    x : Reel;
+    r : Reel;
+
+Debut
+    r <- 3.5;
+    x <- r;
+    x <- double_entier(r);
+Fin

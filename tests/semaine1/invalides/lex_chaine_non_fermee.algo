@@ -1,0 +1,9 @@
+Algorithme TestLexicalChaineNonFermee
+
+Variables
+    x : Entier;
+
+Debut
+    x <- 12;
+    Ecrire("Bonjour le monde);
+Fin

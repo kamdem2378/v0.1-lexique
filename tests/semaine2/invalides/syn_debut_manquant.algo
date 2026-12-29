@@ -1,0 +1,7 @@
+Algorithme SyntaxeDebutManquant
+
+Variables
+    x : Entier;
+
+    Ecrire(x);
+Fin

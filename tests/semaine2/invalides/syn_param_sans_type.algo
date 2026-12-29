@@ -1,0 +1,10 @@
+Algorithme SyntaxeParamSansType
+
+Fonction f(a) : Entier
+Debut
+    Retourner 1;
+FinFonction
+
+Debut
+    Ecrire(1);
+Fin

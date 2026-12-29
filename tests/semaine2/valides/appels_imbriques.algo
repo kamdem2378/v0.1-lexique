@@ -1,0 +1,19 @@
+Algorithme AppelsImbriques
+
+Fonction somme2(a : Entier, b : Entier) : Entier
+Debut
+    Retourner a + b;
+FinFonction
+
+Fonction carre(n : Entier) : Entier
+Debut
+    Retourner n * n;
+FinFonction
+
+Variables
+    res : Entier;
+
+Debut
+    res <- carre(somme2(2, 3)) + (-1);
+    Ecrire(res);
+Fin

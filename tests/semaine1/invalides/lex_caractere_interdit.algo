@@ -1,0 +1,8 @@
+Algorithme TestLexicalCaractereInterdit
+
+Variables
+    x : Entier;
+
+Debut
+    x <- 10 @ 2;
+Fin

@@ -1,0 +1,13 @@
+Algorithme TestSemantiqueNbArgs
+
+Fonction Moyenne(a : Reel, b : Reel) : Reel
+Debut
+    Retourner (a + b) / 2;
+FinFonction
+
+Variables
+    r : Reel;
+
+Debut
+    r <- Moyenne(12);
+Fin

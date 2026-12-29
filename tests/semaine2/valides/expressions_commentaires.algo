@@ -1,0 +1,22 @@
+Algorithme ExpressionsEtCommentaires
+
+/* Calcul de verification lexicale sur entiers, reels et operateurs */
+Fonction AireRectangle(largeur : Reel, hauteur : Reel) : Reel
+Variables
+    surface : Reel;
+Debut
+    surface <- largeur * hauteur;
+    Retourner surface;
+FinFonction
+
+Variables
+    n : Entier;
+    resultat : Reel;
+
+Debut
+    // Test operateurs arithmetiques et moins unaire
+    n <- (3 + 4) * 2 - 1;
+    resultat <- -n + AireRectangle(2.5, 4.0) / 2;
+    Ecrire("Calcul termine");
+    Ecrire(resultat);
+Fin

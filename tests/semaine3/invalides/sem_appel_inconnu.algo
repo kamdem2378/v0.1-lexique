@@ -1,0 +1,10 @@
+Algorithme TestSemantiqueAppelInconnu
+
+Variables
+    x : Entier;
+
+Debut
+    y <- 5;
+    x <- inconnue(10);
+    proc_inconnue();
+Fin

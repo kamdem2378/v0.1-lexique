@@ -1,0 +1,16 @@
+Algorithme ProceduresSansParams
+
+Fonction pi_approx() : Reel
+Debut
+    Retourner 3.14;
+FinFonction
+
+Procedure saluer()
+Debut
+    Ecrire("Bonjour");
+FinProcedure
+
+Debut
+    saluer();
+    Ecrire(pi_approx());
+Fin

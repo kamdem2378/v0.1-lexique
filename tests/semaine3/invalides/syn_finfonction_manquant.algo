@@ -1,0 +1,10 @@
+Algorithme SyntaxeFinFonctionManquant
+
+Fonction double_val(x : Entier) : Entier
+Debut
+    Retourner x * 2;
+Fin
+
+Debut
+    Ecrire(double_val(4));
+Fin

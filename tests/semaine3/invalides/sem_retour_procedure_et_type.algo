@@ -1,0 +1,18 @@
+Algorithme TestSemantiqueRetour
+
+Fonction f(n : Entier) : Entier
+Variables
+    r : Reel;
+Debut
+    r <- 2.5;
+    Retourner r;
+FinFonction
+
+Procedure p(x : Entier)
+Debut
+    Retourner x;
+FinProcedure
+
+Debut
+    Ecrire(f(3));
+Fin

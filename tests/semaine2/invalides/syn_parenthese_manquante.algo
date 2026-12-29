@@ -1,0 +1,11 @@
+Algorithme SyntaxeParentheseManquante
+
+Variables
+    a, b : Reel;
+    m : Reel;
+
+Debut
+    a <- 10;
+    b <- 14;
+    m <- (a + b / 2;
+Fin
